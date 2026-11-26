@@ -1,0 +1,48 @@
+
+.store {
+  text-align: center;
+  padding: 60px 20px;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: purple;
+  font-size: 36px;
+}
+
+p {
+  color: gray;
+  font-size: 20px;
+}
+
+button {
+  background-color: purple;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+nav {
+  background-color: #5c3525;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+nav h2 {
+  margin-right: auto;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #ffd9a0;
+}

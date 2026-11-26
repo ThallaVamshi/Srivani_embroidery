@@ -1,0 +1,21 @@
+<h1>Our Embroidery Designs</h1>
+
+<div class="products">
+
+  @for (design of designs; track design.name) {
+
+    <div class="product">
+        <img [src]="design.image" [alt]="design.name">
+
+      <h2>{{ design.name }}</h2>
+
+      <p>Price: ₹{{ design.price }}</p>
+
+      <a [routerLink]="['/product', design.name]">
+               View Details
+       </a>
+    </div>
+
+  }
+
+</div>

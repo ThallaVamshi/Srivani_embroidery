@@ -1,0 +1,27 @@
+<h1>Product Details</h1>
+
+@if (selectedDesign) {
+
+  <div class="product-details">
+
+    <img
+      [src]="selectedDesign.image"
+      [alt]="selectedDesign.name"
+    >
+
+    <h2>{{ selectedDesign.name }}</h2>
+
+    <h3>Price: ₹{{ selectedDesign.price }}</h3>
+
+    <p>Beautiful embroidery design from Srivani Embroidery.</p>
+
+<button (click)="addToCart()">Add to Cart</button>
+
+<p>{{ cartMessage }}</p>
+  </div>
+
+} @else {
+
+  <h2>Product not found!</h2>
+
+}

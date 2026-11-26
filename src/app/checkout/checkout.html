@@ -1,0 +1,153 @@
+
+<h1>Customer Checkout 🛍️</h1>
+
+<!-- ORDER SUMMARY -->
+<div class="order-summary">
+
+  <h2>🛒 Your Order Summary</h2>
+
+  @if (cartItems.length > 0) {
+
+    @for (item of cartItems; track $index) {
+
+      <div class="order-item">
+
+        <div>
+          <h3>{{ item.name }}</h3>
+          <p>Price: ₹{{ item.price }}</p>
+          <p>Quantity: {{ item.quantity }}</p>
+        </div>
+
+        <h3>₹{{ item.price * item.quantity }}</h3>
+
+      </div>
+
+    }
+
+    <hr>
+
+    <h2>Total Amount: ₹{{ getTotal() }}</h2>
+
+  } @else {
+    <p>Your shopping cart is empty!</p>
+  }
+
+</div>
+
+
+<!-- CUSTOMER FORM -->
+@if (!orderId) {
+
+  <form #checkoutForm="ngForm" (ngSubmit)="placeOrder()">
+
+    <h2>Delivery Details</h2>
+
+    <label>Full Name</label>
+    <input
+      type="text"
+      name="fullName"
+      [(ngModel)]="customer.fullName"
+      required
+      placeholder="Enter your full name"
+    >
+
+    <label>Mobile Number</label>
+    <input
+      type="tel"
+      name="mobile"
+      [(ngModel)]="customer.mobile"
+      required
+      pattern="[0-9]{10}"
+      placeholder="Enter 10 digit mobile number"
+    >
+
+    <label>Email Address</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="customer.email"
+      required
+      placeholder="Enter your email"
+    >
+
+    <label>Delivery Address</label>
+    <textarea
+      name="address"
+      [(ngModel)]="customer.address"
+      required
+      placeholder="Enter your full address"
+    ></textarea>
+
+    <label>City</label>
+    <input
+      type="text"
+      name="city"
+      [(ngModel)]="customer.city"
+      required
+      placeholder="Enter your city"
+    >
+
+    <label>PIN Code</label>
+    <input
+      type="text"
+      name="pinCode"
+      [(ngModel)]="customer.pinCode"
+      required
+      pattern="[0-9]{6}"
+      placeholder="Enter 6 digit PIN code"
+    >
+
+    <h2>Payment Method</h2>
+
+    <label>
+      <input
+        type="radio"
+        name="paymentMethod"
+        [(ngModel)]="customer.paymentMethod"
+        value="COD"
+      >
+      Cash on Delivery
+    </label>
+
+    <label>
+      <input
+        type="radio"
+        name="paymentMethod"
+        [(ngModel)]="customer.paymentMethod"
+        value="Online"
+      >
+      Online Payment (Coming Soon)
+    </label>
+
+    <button
+      type="submit"
+      [disabled]="checkoutForm.invalid || cartItems.length === 0"
+    >
+      Place Order
+    </button>
+
+  </form>
+
+}
+
+
+<!-- ORDER CONFIRMATION -->
+@if (orderId) {
+
+  <div class="order-success">
+
+    <h1>🎉 Thank You for Your Order!</h1>
+
+    <h2>{{ orderMessage }}</h2>
+
+    <p>Your Order ID is:</p>
+
+    <h2 class="order-id">{{ orderId }}</h2>
+
+    <p>We have received your order successfully.</p>
+
+    <p>Payment Method: {{ customer.paymentMethod }}</p>
+
+  </div>
+
+}

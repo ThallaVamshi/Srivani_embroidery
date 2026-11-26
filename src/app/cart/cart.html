@@ -1,0 +1,59 @@
+
+<h1>My Shopping Cart 🛒</h1>
+
+@if (cartItems.length > 0) {
+
+  @for (item of cartItems; track $index) {
+
+    <div class="cart-item">
+
+      <img [src]="item.image" [alt]="item.name">
+
+      <h2>{{ item.name }}</h2>
+
+      <h3>Price: ₹{{ item.price }}</h3>
+
+<div class="quantity-controls">
+
+  <button (click)="decreaseQuantity($index)">
+    −
+  </button>
+
+  <span>{{ item.quantity }}</span>
+
+  <button (click)="increaseQuantity($index)">
+    +
+  </button>
+
+</div>
+      <h3>
+        Subtotal: ₹{{ item.price * item.quantity }}
+      </h3>
+
+      <button (click)="removeItem($index)">
+        Remove
+      </button>
+
+    </div>
+
+  }
+
+  <div class="cart-total">
+    <h2>Total Amount: ₹{{ getTotal() }}</h2>
+  </div>
+
+  <button (click)="clearCart()">
+    Clear Cart
+  </button>
+
+  <a routerLink="/checkout" class="checkout-button">
+  Proceed to Checkout →
+</a>
+
+} @else {
+
+  <h2>Your cart is empty!</h2>
+
+  <p>Please select some beautiful embroidery designs.</p>
+
+}
