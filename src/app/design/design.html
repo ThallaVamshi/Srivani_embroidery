@@ -1,21 +1,115 @@
-<h1>Our Embroidery Designs</h1>
 
-<div class="products">
+<section class="designs-page">
 
-  @for (design of designs; track design.name) {
+  <!-- Page Heading -->
+  <div class="page-header">
+    <p class="section-label">OUR COLLECTION</p>
+    <h1>Explore Our Embroidery Designs</h1>
+    <p class="page-description">
+      Discover beautiful designs created with creativity,
+      elegance and love.
+    </p>
+  </div>
 
-    <div class="product">
-        <img [src]="design.image" [alt]="design.name">
+  <!-- Product Count -->
+  <p class="product-count">
+    Showing {{ searchedDesigns.length }}
+    {{ searchedDesigns.length === 1 ? 'design' : 'designs' }}
+  </p>
 
-      <h2>{{ design.name }}</h2>
+  <!-- Search Bar -->
+  <div class="search-container">
+    <input
+      type="text"
+      placeholder="🔍 Search embroidery designs..."
+      [(ngModel)]="searchText">
+  </div>
 
-      <p>Price: ₹{{ design.price }}</p>
+  <!-- Category Buttons -->
+  <div class="categories">
 
-      <a [routerLink]="['/product', design.name]">
-               View Details
-       </a>
-    </div>
+    @for (category of categories; track category) {
 
-  }
+      <button
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)">
 
-</div>
+        {{ category }}
+
+      </button>
+
+    }
+
+  </div>
+
+  <!-- Product Cards -->
+  <div class="products">
+
+    @if (searchedDesigns.length > 0) {
+
+      @for (design of searchedDesigns; track design.name) {
+
+        <div class="product">
+
+          <div class="product-image">
+
+            <img
+              [src]="design.image"
+              [alt]="design.name">
+
+            <span class="category-tag">
+              {{ design.category }}
+            </span>
+
+          </div>
+
+          <div class="product-info">
+
+            <h2>{{ design.name }}</h2>
+
+            <p class="product-description">
+              Beautifully designed embroidery collection.
+            </p>
+
+            <div class="product-bottom">
+
+              <p class="product-price">
+                ₹{{ design.price }}
+              </p>
+
+              <a
+                [routerLink]="['/product', design.name]"
+                class="details-button">
+                View Details →
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    } @else {
+
+      <div class="no-products">
+
+        <h2>No Designs Found!</h2>
+
+        <p>
+          Sorry! We couldn't find any embroidery designs
+          matching your search.
+        </p>
+
+        <p>
+          Try another search or select a different category.
+        </p>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

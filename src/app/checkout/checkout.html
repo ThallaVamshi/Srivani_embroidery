@@ -1,153 +1,256 @@
 
-<h1>Customer Checkout 🛍️</h1>
+<section class="checkout-page">
 
-<!-- ORDER SUMMARY -->
-<div class="order-summary">
+  <div class="page-header">
+    <p class="section-label">ALMOST THERE!</p>
+    <h1>Customer Checkout 🛍️</h1>
+    <p>Complete your details to place your order.</p>
+  </div>
 
-  <h2>🛒 Your Order Summary</h2>
+  @if (orderId) {
 
-  @if (cartItems.length > 0) {
+    <!-- ORDER CONFIRMATION -->
 
-    @for (item of cartItems; track $index) {
+    <div class="order-success">
 
-      <div class="order-item">
+      <div class="success-icon">✓</div>
 
-        <div>
-          <h3>{{ item.name }}</h3>
-          <p>Price: ₹{{ item.price }}</p>
-          <p>Quantity: {{ item.quantity }}</p>
+      <h1>Thank You for Your Order!</h1>
+
+      <h2>{{ orderMessage }}</h2>
+
+      <p>Your Order ID is:</p>
+
+      <h2 class="order-id">{{ orderId }}</h2>
+
+      <p>
+        We have received your order successfully.
+      </p>
+
+      <p>
+        Payment Method: {{ customer.paymentMethod }}
+      </p>
+
+      <a routerLink="/orders" class="orders-button">
+        View My Orders →
+      </a>
+
+    </div>
+
+  } @else if (cartItems.length > 0) {
+
+    <form
+      #checkoutForm="ngForm"
+      (ngSubmit)="placeOrder()"
+      class="checkout-layout"
+    >
+
+      <!-- CUSTOMER DETAILS -->
+
+      <div class="checkout-form">
+
+        <div class="form-section">
+
+          <h2>📦 Delivery Details</h2>
+
+          <p class="section-description">
+            Please provide your correct delivery information.
+          </p>
+
+          <label>Full Name</label>
+
+          <input
+            type="text"
+            name="fullName"
+            [(ngModel)]="customer.fullName"
+            required
+            placeholder="Enter your full name"
+          >
+
+          <label>Mobile Number</label>
+
+          <input
+            type="tel"
+            name="mobile"
+            [(ngModel)]="customer.mobile"
+            required
+            pattern="[0-9]{10}"
+            placeholder="Enter 10 digit mobile number"
+          >
+
+          <label>Email Address</label>
+
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="customer.email"
+            required
+            placeholder="Enter your email address"
+          >
+
+          <label>Delivery Address</label>
+
+          <textarea
+            name="address"
+            [(ngModel)]="customer.address"
+            required
+            rows="4"
+            placeholder="House number, street, area and landmark"
+          ></textarea>
+
+          <div class="form-row">
+
+            <div>
+              <label>City</label>
+
+              <input
+                type="text"
+                name="city"
+                [(ngModel)]="customer.city"
+                required
+                placeholder="Enter your city"
+              >
+            </div>
+
+            <div>
+              <label>PIN Code</label>
+
+              <input
+                type="text"
+                name="pinCode"
+                [(ngModel)]="customer.pinCode"
+                required
+                pattern="[0-9]{6}"
+                placeholder="6 digit PIN code"
+              >
+            </div>
+
+          </div>
+
         </div>
 
-        <h3>₹{{ item.price * item.quantity }}</h3>
+        <!-- PAYMENT METHOD -->
+
+        <div class="form-section payment-section">
+
+          <h2>💳 Payment Method</h2>
+
+          <label class="payment-option">
+
+            <input
+              type="radio"
+              name="paymentMethod"
+              [(ngModel)]="customer.paymentMethod"
+              value="COD"
+            >
+
+            <span>
+              <strong>Cash on Delivery</strong>
+              <small>Pay when your order arrives.</small>
+            </span>
+
+          </label>
+
+          <label class="payment-option disabled-option">
+
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="Online"
+              disabled
+            >
+
+            <span>
+              <strong>Online Payment</strong>
+              <small>Coming Soon</small>
+            </span>
+
+          </label>
+
+        </div>
 
       </div>
 
-    }
+      <!-- ORDER SUMMARY -->
 
-    <hr>
+      <aside class="order-summary">
 
-    <h2>Total Amount: ₹{{ getTotal() }}</h2>
+        <h2>🛒 Your Order Summary</h2>
+
+        @for (item of cartItems; track $index) {
+
+          <div class="order-item">
+
+            <div class="item-information">
+
+              <h3>{{ item.name }}</h3>
+
+              <p>₹{{ item.price }} × {{ item.quantity }}</p>
+
+            </div>
+
+            <strong>
+              ₹{{ item.price * item.quantity }}
+            </strong>
+
+          </div>
+
+        }
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-row">
+          <span>Total Items</span>
+          <strong>{{ cartItems.length }}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Total Quantity</span>
+          <strong>{{ getCartCount() }}</strong>
+        </div>
+
+        <div class="summary-total">
+          <span>Total Amount</span>
+          <strong>₹{{ getTotal() }}</strong>
+        </div>
+
+        <button
+          type="submit"
+          class="place-order-button"
+          [disabled]="checkoutForm.invalid || cartItems.length === 0"
+        >
+          Place My Order →
+        </button>
+
+        <p class="secure-message">
+          Your order details will be saved securely.
+        </p>
+
+      </aside>
+
+    </form>
 
   } @else {
-    <p>Your shopping cart is empty!</p>
+
+    <!-- EMPTY CART -->
+
+    <div class="empty-checkout">
+
+      <div class="empty-icon">🛒</div>
+
+      <h2>Your Shopping Cart is Empty!</h2>
+
+      <p>
+        Please add some beautiful embroidery designs
+        before proceeding to checkout.
+      </p>
+
+      <a routerLink="/designs" class="shop-button">
+        Explore Designs →
+      </a>
+
+    </div>
+
   }
 
-</div>
-
-
-<!-- CUSTOMER FORM -->
-@if (!orderId) {
-
-  <form #checkoutForm="ngForm" (ngSubmit)="placeOrder()">
-
-    <h2>Delivery Details</h2>
-
-    <label>Full Name</label>
-    <input
-      type="text"
-      name="fullName"
-      [(ngModel)]="customer.fullName"
-      required
-      placeholder="Enter your full name"
-    >
-
-    <label>Mobile Number</label>
-    <input
-      type="tel"
-      name="mobile"
-      [(ngModel)]="customer.mobile"
-      required
-      pattern="[0-9]{10}"
-      placeholder="Enter 10 digit mobile number"
-    >
-
-    <label>Email Address</label>
-    <input
-      type="email"
-      name="email"
-      [(ngModel)]="customer.email"
-      required
-      placeholder="Enter your email"
-    >
-
-    <label>Delivery Address</label>
-    <textarea
-      name="address"
-      [(ngModel)]="customer.address"
-      required
-      placeholder="Enter your full address"
-    ></textarea>
-
-    <label>City</label>
-    <input
-      type="text"
-      name="city"
-      [(ngModel)]="customer.city"
-      required
-      placeholder="Enter your city"
-    >
-
-    <label>PIN Code</label>
-    <input
-      type="text"
-      name="pinCode"
-      [(ngModel)]="customer.pinCode"
-      required
-      pattern="[0-9]{6}"
-      placeholder="Enter 6 digit PIN code"
-    >
-
-    <h2>Payment Method</h2>
-
-    <label>
-      <input
-        type="radio"
-        name="paymentMethod"
-        [(ngModel)]="customer.paymentMethod"
-        value="COD"
-      >
-      Cash on Delivery
-    </label>
-
-    <label>
-      <input
-        type="radio"
-        name="paymentMethod"
-        [(ngModel)]="customer.paymentMethod"
-        value="Online"
-      >
-      Online Payment (Coming Soon)
-    </label>
-
-    <button
-      type="submit"
-      [disabled]="checkoutForm.invalid || cartItems.length === 0"
-    >
-      Place Order
-    </button>
-
-  </form>
-
-}
-
-
-<!-- ORDER CONFIRMATION -->
-@if (orderId) {
-
-  <div class="order-success">
-
-    <h1>🎉 Thank You for Your Order!</h1>
-
-    <h2>{{ orderMessage }}</h2>
-
-    <p>Your Order ID is:</p>
-
-    <h2 class="order-id">{{ orderId }}</h2>
-
-    <p>We have received your order successfully.</p>
-
-    <p>Payment Method: {{ customer.paymentMethod }}</p>
-
-  </div>
-
-}
+</section>

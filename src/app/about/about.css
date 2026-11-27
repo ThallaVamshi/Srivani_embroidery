@@ -1,0 +1,216 @@
+
+.about-container {
+  padding: 55px 8%;
+  background-color: #fffaf7;
+  min-height: 100vh;
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-label {
+  color: #a17a91;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.about-header h1 {
+  color: #6b3e75;
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.about-header > p:last-child {
+  color: #a36b8e;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.about-image img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.small-heading {
+  color: #a17a91;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.about-text h2,
+.about-mission h2 {
+  color: #6b3e75;
+  font-size: 30px;
+  margin: 12px 0 18px;
+}
+
+.about-text p,
+.about-mission p {
+  color: #555;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+.about-mission {
+  max-width: 950px;
+  margin: 65px auto;
+  padding: 40px 35px;
+  text-align: center;
+  background: #f3eaf3;
+  border-radius: 18px;
+}
+
+.about-mission p {
+  max-width: 750px;
+  margin: auto;
+}
+
+.why-choose-us {
+  max-width: 1150px;
+  margin: 65px auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  color: #6b3e75;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: #777;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.feature-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  border-bottom: 3px solid #e7d6e7;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+  font-size: 30px;
+}
+
+.feature-card h3 {
+  color: #6b3e75;
+  margin: 15px 0 10px;
+  font-size: 19px;
+}
+
+.feature-card p {
+  color: #666;
+  line-height: 1.7;
+}
+
+.about-shop {
+  text-align: center;
+  margin: 65px auto 15px;
+  padding: 45px 20px;
+  background: #f3eaf3;
+  border-radius: 18px;
+}
+
+.about-shop h2 {
+  color: #6b3e75;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.about-shop p {
+  color: #555;
+  margin-bottom: 22px;
+}
+
+.shop-link {
+  display: inline-block;
+  background: #6b3e75;
+  color: white;
+  padding: 13px 27px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.shop-link:hover {
+  background: #512d5a;
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    padding: 35px 5%;
+  }
+
+  .about-header h1 {
+    font-size: 29px;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-image img {
+    height: 280px;
+  }
+
+  .about-text h2,
+  .about-mission h2,
+  .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .about-mission {
+    padding: 30px 20px;
+    margin: 45px auto;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    padding: 23px;
+  }
+
+  .about-shop {
+    margin-top: 45px;
+    padding: 35px 18px;
+  }
+}

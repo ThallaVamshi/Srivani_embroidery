@@ -1,0 +1,126 @@
+
+<section class="details-container">
+
+  @if (order) {
+
+    <div class="page-header">
+      <p class="section-label">YOUR PURCHASE</p>
+      <h1>Order Details</h1>
+      <p>Thank you for shopping with Srivani Embroidery!</p>
+    </div>
+
+    <div class="order-card">
+
+      <div class="order-header">
+        <div>
+          <span class="order-label">ORDER ID</span>
+          <h2>{{ order.orderId }}</h2>
+        </div>
+
+        <span class="status">{{ order.status }}</span>
+      </div>
+
+      <hr>
+
+      <h3>Order Information</h3>
+
+      <div class="information-grid">
+
+        <div>
+          <span>Order Date</span>
+          <strong>{{ order.date }}</strong>
+        </div>
+
+        <div>
+          <span>Payment Method</span>
+          <strong>{{ order.paymentMethod }}</strong>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <h3>Delivery Information</h3>
+
+      <div class="customer-information">
+
+        <p><strong>Name:</strong> {{ order.customer.fullName }}</p>
+
+        <p><strong>Mobile:</strong> {{ order.customer.mobile }}</p>
+
+        <p><strong>Email:</strong> {{ order.customer.email }}</p>
+
+        <p><strong>Address:</strong> {{ order.customer.address }}</p>
+
+        <p><strong>City:</strong> {{ order.customer.city }}</p>
+
+        <p><strong>PIN Code:</strong> {{ order.customer.pinCode }}</p>
+
+      </div>
+
+      <hr>
+
+      <h3>Purchased Products</h3>
+
+      @for (item of order.items; track item.name) {
+
+        <div class="product-item">
+
+          <img [src]="item.image" [alt]="item.name">
+
+          <div class="product-info">
+            <h4>{{ item.name }}</h4>
+            <p>Price: ₹{{ item.price }}</p>
+            <p>Quantity: {{ item.quantity }}</p>
+          </div>
+
+          <h4 class="item-total">
+            ₹{{ item.price * item.quantity }}
+          </h4>
+
+        </div>
+
+      }
+
+      <div class="total-section">
+
+        <p>
+          Total Items: {{ order.items.length }}
+        </p>
+
+        <h2>
+          Total Amount: ₹{{ order.total }}
+        </h2>
+
+      </div>
+
+    </div>
+
+    <div class="back-button-container">
+      <a routerLink="/orders" class="back-button">
+        ← Back to My Orders
+      </a>
+    </div>
+
+  } @else {
+
+    <div class="not-found">
+
+      <div class="empty-icon">📦</div>
+
+      <h1>Order Not Found!</h1>
+
+      <p>
+        We couldn't find this order.
+        It may not exist or may no longer be available.
+      </p>
+
+      <a routerLink="/orders" class="back-button">
+        ← Back to My Orders
+      </a>
+
+    </div>
+
+  }
+
+</section>

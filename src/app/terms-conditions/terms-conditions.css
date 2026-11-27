@@ -1,0 +1,62 @@
+
+.terms-container {
+  min-height: 100vh;
+  padding: 40px 8%;
+  background-color: #fffaf7;
+}
+
+.terms-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.terms-header h1 {
+  color: #713b68;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.terms-header p {
+  color: #a36b8e;
+  font-size: 18px;
+}
+
+.terms-content {
+  max-width: 900px;
+  margin: auto;
+  padding: 35px;
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.terms-content h2 {
+  color: #713b68;
+  font-size: 21px;
+  margin-top: 25px;
+  margin-bottom: 12px;
+}
+
+.terms-content h2:first-child {
+  margin-top: 0;
+}
+
+.terms-content p {
+  color: #555;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .terms-container {
+    padding: 25px 5%;
+  }
+
+  .terms-content {
+    padding: 20px;
+  }
+
+  .terms-header h1 {
+    font-size: 28px;
+  }
+}

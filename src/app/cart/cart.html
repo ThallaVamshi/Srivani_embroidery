@@ -1,59 +1,137 @@
 
-<h1>My Shopping Cart 🛒</h1>
+<section class="cart-page">
 
-@if (cartItems.length > 0) {
+  <div class="page-header">
+    <p class="section-label">YOUR SHOPPING BAG</p>
+    <h1>My Shopping Cart 🛒</h1>
+    <p>Review your beautiful embroidery selections.</p>
+  </div>
 
-  @for (item of cartItems; track $index) {
+  @if (cartItems.length > 0) {
 
-    <div class="cart-item">
+    <div class="cart-layout">
 
-      <img [src]="item.image" [alt]="item.name">
+      <!-- Cart Products -->
 
-      <h2>{{ item.name }}</h2>
+      <div class="cart-products">
 
-      <h3>Price: ₹{{ item.price }}</h3>
+        @for (item of cartItems; track $index) {
 
-<div class="quantity-controls">
+          <div class="cart-item">
 
-  <button (click)="decreaseQuantity($index)">
-    −
-  </button>
+            <img
+              [src]="item.image"
+              [alt]="item.name">
 
-  <span>{{ item.quantity }}</span>
+            <div class="item-details">
 
-  <button (click)="increaseQuantity($index)">
-    +
-  </button>
+              <h2>{{ item.name }}</h2>
 
-</div>
-      <h3>
-        Subtotal: ₹{{ item.price * item.quantity }}
-      </h3>
+              <p class="item-price">
+                Price: ₹{{ item.price }}
+              </p>
 
-      <button (click)="removeItem($index)">
-        Remove
-      </button>
+              <div class="quantity-controls">
+
+                <button
+                  (click)="decreaseQuantity($index)"
+                  aria-label="Decrease quantity">
+                  −
+                </button>
+
+                <span>{{ item.quantity }}</span>
+
+                <button
+                  (click)="increaseQuantity($index)"
+                  aria-label="Increase quantity">
+                  +
+                </button>
+
+              </div>
+
+              <p class="item-subtotal">
+                Subtotal:
+                ₹{{ item.price * item.quantity }}
+              </p>
+
+              <button
+                class="remove-button"
+                (click)="removeItem($index)">
+                Remove Item
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- Order Summary -->
+
+      <div class="cart-summary">
+
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+          <span>Total Items</span>
+          <strong>{{ cartItems.length }}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Total Quantity</span>
+          <strong>{{ getCartCount() }}</strong>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-total">
+          <span>Total Amount</span>
+          <strong>₹{{ getTotal() }}</strong>
+        </div>
+
+        <a
+          routerLink="/checkout"
+          class="checkout-button">
+          Proceed to Checkout →
+        </a>
+
+        <button
+          class="clear-button"
+          (click)="clearCart()">
+          Clear Cart
+        </button>
+
+        <a routerLink="/designs" class="continue-shopping">
+          ← Continue Shopping
+        </a>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <!-- Empty Cart -->
+
+    <div class="empty-cart">
+
+      <div class="empty-icon">🛒</div>
+
+      <h2>Your Cart is Empty!</h2>
+
+      <p>
+        You haven't added any embroidery designs yet.
+        Explore our beautiful collection and find something special.
+      </p>
+
+      <a routerLink="/designs" class="shop-button">
+        Explore Designs →
+      </a>
 
     </div>
 
   }
 
-  <div class="cart-total">
-    <h2>Total Amount: ₹{{ getTotal() }}</h2>
-  </div>
-
-  <button (click)="clearCart()">
-    Clear Cart
-  </button>
-
-  <a routerLink="/checkout" class="checkout-button">
-  Proceed to Checkout →
-</a>
-
-} @else {
-
-  <h2>Your cart is empty!</h2>
-
-  <p>Please select some beautiful embroidery designs.</p>
-
-}
+</section>

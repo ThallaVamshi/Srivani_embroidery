@@ -1,27 +1,85 @@
-<h1>Product Details</h1>
 
-@if (selectedDesign) {
+<section class="details-page">
 
-  <div class="product-details">
+  <a routerLink="/designs" class="back-link">
+    ← Back to Designs
+  </a>
 
-    <img
-      [src]="selectedDesign.image"
-      [alt]="selectedDesign.name"
-    >
+  @if (selectedDesign) {
 
-    <h2>{{ selectedDesign.name }}</h2>
+    <div class="product-details">
 
-    <h3>Price: ₹{{ selectedDesign.price }}</h3>
+      <!-- Product Image -->
 
-    <p>Beautiful embroidery design from Srivani Embroidery.</p>
+      <div class="product-image">
+        <img
+          [src]="selectedDesign.image"
+          [alt]="selectedDesign.name">
+      </div>
 
-<button (click)="addToCart()">Add to Cart</button>
+      <!-- Product Information -->
 
-<p>{{ cartMessage }}</p>
-  </div>
+      <div class="product-info">
 
-} @else {
+        <p class="brand-label">
+          SRIVANI EMBROIDERY COLLECTION
+        </p>
 
-  <h2>Product not found!</h2>
+        <h1>{{ selectedDesign.name }}</h1>
 
-}
+        <h2 class="product-price">
+          ₹{{ selectedDesign.price }}
+        </h2>
+
+        <div class="product-divider"></div>
+
+        <h3>Product Description</h3>
+
+        <p class="description">
+          Discover the beauty of {{ selectedDesign.name }}.
+          A beautiful design from Srivani Embroidery,
+          created to bring elegance and creativity
+          to your special occasions.
+        </p>
+
+        <div class="product-features">
+
+          <p>✨ Beautiful Design</p>
+          <p>🧵 Creative Embroidery Collection</p>
+          <p>💖 Made with Care</p>
+
+        </div>
+
+        <button
+          class="add-cart-button"
+          (click)="addToCart()">
+          🛒 Add to Cart
+        </button>
+
+        @if (cartMessage) {
+          <p class="success-message">
+            {{ cartMessage }}
+          </p>
+        }
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <div class="not-found">
+      <h2>Product Not Found!</h2>
+
+      <p>
+        Sorry, we couldn't find this embroidery design.
+      </p>
+
+      <a routerLink="/designs">
+        Explore Other Designs →
+      </a>
+    </div>
+
+  }
+
+</section>

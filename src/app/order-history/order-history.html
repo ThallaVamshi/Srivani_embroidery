@@ -1,0 +1,89 @@
+
+<section class="orders-container">
+
+  <div class="page-header">
+    <p class="section-label">YOUR ACCOUNT</p>
+    <h1>My Orders</h1>
+    <p class="subtitle">
+      Track and manage your Srivani Embroidery orders.
+    </p>
+  </div>
+
+  @if (orders.length > 0) {
+
+    <div class="orders-summary">
+      <div>
+        <span>Total Orders</span>
+        <h2>{{ orders.length }}</h2>
+      </div>
+      <div>
+        <span>Store</span>
+        <h2>Srivani Embroidery</h2>
+      </div>
+    </div>
+
+    @for (order of orders; track order.orderId) {
+
+      <div class="order-card">
+
+        <div class="order-header">
+          <div>
+            <span class="order-label">ORDER ID</span>
+            <h2>{{ order.orderId }}</h2>
+          </div>
+
+          <span class="status">{{ order.status }}</span>
+        </div>
+
+        <div class="order-info">
+
+          <div class="info-item">
+            <span>Order Date</span>
+            <strong>{{ order.date }}</strong>
+          </div>
+
+          <div class="info-item">
+            <span>Payment Method</span>
+            <strong>{{ order.paymentMethod }}</strong>
+          </div>
+
+          <div class="info-item">
+            <span>Total Amount</span>
+            <strong class="amount">₹{{ order.total }}</strong>
+          </div>
+
+        </div>
+
+        <div class="order-footer">
+          <a [routerLink]="['/order', order.orderId]" class="details-button">
+            View Order Details →
+          </a>
+        </div>
+
+      </div>
+
+    }
+
+  } @else {
+
+    <div class="empty-orders">
+
+      <div class="empty-icon">📦</div>
+
+      <h2>No Orders Yet!</h2>
+
+      <p>
+        You haven't placed any orders yet.
+        Explore our beautiful embroidery collections
+        and place your first order.
+      </p>
+
+      <a routerLink="/designs" class="shop-button">
+        Explore Designs →
+      </a>
+
+    </div>
+
+  }
+
+</section>

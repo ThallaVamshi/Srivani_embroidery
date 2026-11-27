@@ -1,19 +1,18 @@
 
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
-import { Cart } from '../services/cart';
+import { RouterLink } from '@angular/router';
+import { Cart, Order } from '../services/cart';
 
 @Component({
   selector: 'app-checkout',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './checkout.html',
   styleUrl: './checkout.css',
 })
 export class Checkout {
 
   private cartService = inject(Cart);
-  private router = inject(Router);
 
   cartItems = this.cartService.getCartItems();
 
@@ -28,34 +27,68 @@ export class Checkout {
   };
 
   orderMessage = '';
+
   orderId = '';
 
   getTotal(): number {
+
     return this.cartService.getTotal();
+
   }
 
-  placeOrder() {
+  getCartCount(): number {
 
-    console.log('Place Order function called!');
+    return this.cartService.getCartCount();
+
+  }
+
+  placeOrder(): void {
 
     if (this.cartItems.length === 0) {
+
       this.orderMessage = 'Your cart is empty!';
+
       return;
+
     }
 
-    this.orderId = 'SV' + Date.now();
+    // Create a new order
 
-    console.log('Order ID:', this.orderId);
-    console.log('Customer Details:', this.customer);
-    console.log('Ordered Products:', this.cartItems);
-    console.log('Total Amount:', this.getTotal());
+    const newOrder: Order = {
 
-    this.orderMessage = 'Your order has been placed successfully!';
+      orderId: 'SV' + Date.now(),
 
-    // Clear cart after successful order
+      date: new Date().toLocaleDateString('en-IN'),
+
+      customer: { ...this.customer },
+
+      items: this.cartItems.map(item => ({ ...item })),
+
+      total: this.getTotal(),
+
+      paymentMethod: this.customer.paymentMethod,
+
+      status: 'Pending'
+
+    };
+
+    // Save order
+
+    this.cartService.saveOrder(newOrder);
+
+    this.orderId = newOrder.orderId;
+
+    this.orderMessage =
+      'Your order has been placed successfully!';
+
+    console.log('Saved Order:', newOrder);
+
+    // Clear shopping cart
+
     this.cartService.clearCart();
 
-    // Update local cart display
     this.cartItems = [];
+
   }
+
 }
