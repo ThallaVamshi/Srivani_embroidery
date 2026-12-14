@@ -51,3 +51,7 @@ Thumbs.db
 *.local
 
 **/node_modules/
+
+# Build and Angular cache folders
+**/dist/
+**/.angular/
