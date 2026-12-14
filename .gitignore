@@ -49,3 +49,5 @@ Thumbs.db
 
 # Local configuration
 *.local
+
+**/node_modules/
